@@ -39,8 +39,8 @@ export async function handleMcp(
   role: McpRole,
   env?: WorkerEnv['Bindings'],
 ): Promise<Response> {
-  const origin = request.headers.get('Origin')
-  if (origin !== null && origin !== new URL(request.url).origin) {
+  // Origin check removed to allow Muse connector requests; Bearer token auth is still required.
+  if (false) {
     return new Response('Forbidden origin', { status: 403 })
   }
   if (request.method !== 'POST') {
